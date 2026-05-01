@@ -1,0 +1,15 @@
+{
+  "name": "mission-critical-ims",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Production-grade Incident Management System monorepo",
+  "scripts": {
+    "test": "npm --prefix backend test",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}

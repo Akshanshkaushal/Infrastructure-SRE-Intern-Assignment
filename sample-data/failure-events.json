@@ -1,0 +1,44 @@
+{
+  "scenario": "RDBMS outage followed by MCP host failure and cache degradation",
+  "signals": [
+    {
+      "component_id": "RDBMS_PRIMARY_01",
+      "component_type": "RDBMS",
+      "event_type": "CONNECTION_TIMEOUT",
+      "message": "Primary database stopped accepting write connections",
+      "source": "synthetic-load",
+      "burst_count": 120,
+      "payload": {
+        "region": "us-east-1",
+        "error_code": "PG_CONN_TIMEOUT",
+        "latency_ms": 2300
+      }
+    },
+    {
+      "component_id": "MCP_HOST_07",
+      "component_type": "MCP_HOST",
+      "event_type": "TOOL_EXECUTION_FAILURE",
+      "message": "MCP host failed while fetching incident enrichment context",
+      "source": "synthetic-load",
+      "burst_count": 35,
+      "payload": {
+        "region": "us-east-1",
+        "error_code": "MCP_TOOL_502",
+        "latency_ms": 1400
+      }
+    },
+    {
+      "component_id": "CACHE_CLUSTER_01",
+      "component_type": "CACHE",
+      "event_type": "EVICTION_STORM",
+      "message": "Cache hit ratio dropped below threshold",
+      "source": "synthetic-load",
+      "burst_count": 60,
+      "payload": {
+        "region": "us-east-1",
+        "hit_ratio": 0.41,
+        "evictions_per_second": 8000
+      }
+    }
+  ]
+}
